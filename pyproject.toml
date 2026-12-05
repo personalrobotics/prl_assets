@@ -3,7 +3,7 @@ name = "prl_assets"
 version = "0.1.0"
 description = "Reusable manipulation objects (cans, bins, tableware, containers) for MuJoCo"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "src/prl_assets/objects/ycbv/NOTICE.md", "src/prl_assets/objects/ycbv/LICENSE-*.txt"]
 authors = [
@@ -19,9 +19,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Every extra that measures with MuJoCo needs 4.0.1 or later, which fixes 4.0.0's sparse-Cholesky
+# solver bug and is the version the stack pins (personalrobotics/prl_assets#56). MuJoCo 4 needs
+# Python 3.11, so this package does too.
 ycbv = [
     "coacd==1.0.14",
-    "mujoco>=3.3",
+    "mujoco>=4.0.1",
     "pyyaml>=6.0",
     "scipy>=1.10",
     "pillow>=10.0",
@@ -29,19 +32,19 @@ ycbv = [
 
 # prl_assets.authoring: measuring, fitting and writing object models.
 authoring = [
-    "mujoco>=3.3",
+    "mujoco>=4.0.1",
     "pyyaml>=6.0",
     "scipy>=1.10",
 ]
 # prl_assets.shape: an object's collision geometry for sstsr's StablePlacer.place.
 placement = [
-    "mujoco>=3.3",
+    "mujoco>=4.0.1",
     "sstsr>=4.3",  # the first with StablePlacer.place
 ]
 dev = [
     "hatchling==1.32.4",
     "pytest>=7.0",
-    "mujoco>=3.3",
+    "mujoco>=4.0.1",
     "pillow>=10.0",
     "pyyaml>=6.0",
     "ruff>=0.4",
