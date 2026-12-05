@@ -90,7 +90,7 @@ provenance:
     environment:
       numpy: 2.4.6
       trimesh: 5.2.0
-      mujoco: 3.17.0
+      mujoco: 4.0.1
       pillow: 13.0.0
       scipy: 1.17.1
 
