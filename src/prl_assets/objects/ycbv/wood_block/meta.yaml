@@ -190,7 +190,7 @@ provenance:
     environment:
       numpy: 2.5.4
       trimesh: 5.2.0
-      mujoco: 3.17.0
+      mujoco: 4.0.1
       pillow: 13.0.0
       scipy: 1.18.1
 
